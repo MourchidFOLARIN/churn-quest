@@ -805,6 +805,12 @@ h2.joueur { color: #f8fafc !important; }
 body:has(.cq-landing) .cadre-clip { box-shadow: 0 8px 28px rgba(0,0,0,.45) !important; }
 .verdict, .verdict h2, .verdict div, .verdict span, .verdict p, .verdict b, .verdict * { color: #fff !important; }
 
+
+/* sans cadre autour du bonhomme */
+.cadre-clip, body:has(.cq-landing) .cadre-clip {
+  border: 0 !important; box-shadow: none !important; outline: 0 !important;
+  border-radius: 0 !important; padding: 0 !important; background: transparent !important;
+}
 """
 
 
@@ -964,6 +970,12 @@ body:has(.cq-landing) .cadre-clip {
   .cq-timeline::before { display: none; }
 }
 
+
+/* sans cadre autour du bonhomme */
+.cadre-clip, body:has(.cq-landing) .cadre-clip {
+  border: 0 !important; box-shadow: none !important; outline: 0 !important;
+  border-radius: 0 !important; padding: 0 !important; background: transparent !important;
+}
 """
 
 def inject_dark_theme() -> None:
