@@ -184,7 +184,7 @@ h1, h2, h3, h4, h5, h6,
   animation: pop 1s ease-out; font-family: "Orbitron", "Trebuchet MS", Arial, sans-serif; }
 .jauge text { fill: #1f2937 !important; font-size: 14px; }
 .indice { background: #fff7ed !important; color: #1f2937 !important; border-radius: 14px; padding: 8px 12px; margin: 6px 0;
-  border-left: 6px solid #f97316; }
+  border-left: 0 !important; }
 .indice.monte { border-left-color: #dc2626; }
 .indice.baisse { border-left-color: #059669; }
 .indice .ico { margin-right: 4px; }
