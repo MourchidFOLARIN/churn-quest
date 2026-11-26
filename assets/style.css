@@ -1,0 +1,186 @@
+/* ====== Thème « jeu » blanc / bleu ====== */
+.stApp { background: radial-gradient(circle at 15% 10%, #ffffff 0%, #eaf3ff 45%, #d7e8fb 100%); }
+h1, h2, h3 { font-family: "Trebuchet MS", "Arial Rounded MT Bold", Arial, sans-serif !important; color: #123a6b; }
+.block-container { padding-top: 1.6rem; max-width: 1150px; }
+
+/* boutons ronds façon jeu */
+.stButton > button, .stDownloadButton > button, .stFormSubmitButton > button {
+  border-radius: 999px !important; font-weight: 700 !important; border: 0 !important;
+  background: linear-gradient(180deg, #5aa9ef, #1e6fc4) !important; color: #fff !important;
+  box-shadow: 0 5px 0 #154f8d, 0 8px 18px rgba(30,111,196,.25) !important; transition: transform .08s;
+  padding: .55rem 1.3rem !important;
+}
+.stButton > button:hover { transform: translateY(-2px); filter: brightness(1.07); }
+.stButton > button:active { transform: translateY(3px); box-shadow: 0 2px 0 #154f8d !important; }
+.stButton > button[kind="secondary"] { background: linear-gradient(180deg, #ffffff, #e5eef9) !important; color: #1e6fc4 !important;
+  box-shadow: 0 5px 0 #b9cde6, 0 8px 18px rgba(30,111,196,.12) !important; }
+
+/* cartes */
+.carte-jeu { background: #fff; border-radius: 28px; padding: 22px 26px; box-shadow: 0 10px 30px rgba(18,58,107,.12);
+  border: 3px solid #e2eefc; margin-bottom: 14px; }
+.titre-niveau { display: flex; align-items: center; gap: 12px; font-family: "Trebuchet MS", Arial; }
+.pastille { background: linear-gradient(180deg,#f9d55b,#f0a500); color: #5a3b00; font-weight: 900; border-radius: 999px;
+  padding: 4px 14px; box-shadow: 0 3px 0 #c98a00; font-size: .95rem; animation: pop .5s ease-out; }
+.titre-niveau h2 { margin: 0 !important; padding: 0 !important; font-size: 1.7rem; }
+.sous-titre { color: #4b6787; margin: 4px 0 6px; font-size: 1.02rem; }
+
+/* conteneur du niveau : glisse (vers le haut + swipe) à chaque changement de page */
+[class*="st-key-niveau_av"] { animation: glisseHaut .65s cubic-bezier(.2,.9,.3,1.15) both; }
+[class*="st-key-niveau_ar"] { animation: glisseBas .65s cubic-bezier(.2,.9,.3,1.15) both; }
+[class*="st-key-niveau_"] { background: rgba(255,255,255,.88); border-radius: 30px; padding: 18px 22px 22px;
+  box-shadow: 0 14px 34px rgba(18,58,107,.14); border: 3px solid #e2eefc; }
+@keyframes glisseHaut { 0% { opacity: 0; transform: translate(70px, 120px) scale(.94) rotate(1.5deg); }
+  100% { opacity: 1; transform: none; } }
+@keyframes glisseBas { 0% { opacity: 0; transform: translate(-70px, -100px) scale(.94) rotate(-1.5deg); }
+  100% { opacity: 1; transform: none; } }
+
+/* barre d'XP */
+.xp { background: #dbe8f7; border-radius: 999px; height: 22px; overflow: hidden; position: relative; box-shadow: inset 0 2px 4px rgba(0,0,0,.08); }
+.xp > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #5aa9ef, #1e6fc4, #5aa9ef);
+  background-size: 200% 100%; animation: brille 2.5s linear infinite, remplit 1s ease-out; }
+.xp span { position: absolute; inset: 0; text-align: center; font-size: .78rem; font-weight: 800; color: #123a6b; line-height: 22px; }
+@keyframes brille { to { background-position: -200% 0; } }
+@keyframes remplit { from { width: 0 !important; } }
+.etapes { display: flex; gap: 6px; margin: 8px 0 2px; flex-wrap: wrap; }
+.etape { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800;
+  background: #e5eef9; color: #8aa4c2; font-size: .9rem; }
+.etape.ok { background: #2ecc71; color: #fff; }
+.etape.ici { background: #1e6fc4; color: #fff; animation: pulse 1.2s infinite; }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(30,111,196,.5); } 50% { box-shadow: 0 0 0 9px rgba(30,111,196,0); } }
+
+/* badges */
+.badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge { background: #fff; border-radius: 16px; padding: 6px 10px; font-size: .82rem; border: 2px solid #e2eefc; color: #123a6b; }
+.badge.off { opacity: .35; filter: grayscale(1); }
+.badge.new { animation: pop .6s ease-out; border-color: #f5c542; }
+@keyframes pop { 0% { transform: scale(.3); opacity: 0; } 70% { transform: scale(1.15); } 100% { transform: scale(1); opacity: 1; } }
+
+/* résultat */
+.verdict { border-radius: 26px; padding: 18px 22px; color: #fff; font-family: "Trebuchet MS", Arial; animation: pop .7s ease-out; }
+.verdict.reste { background: linear-gradient(135deg, #2ecc71, #1fa463); box-shadow: 0 8px 0 #178a52; }
+.verdict.part { background: linear-gradient(135deg, #ff7a59, #e74c3c); box-shadow: 0 8px 0 #b8372b; }
+.verdict h2 { color: #fff !important; margin: 0 !important; padding: 0 !important; }
+.jauge { position: relative; text-align: center; max-width: 360px; margin: auto; }
+.jauge-valeur { font-size: 2.2rem; font-weight: 900; color: #123a6b; margin-top: -14px; animation: pop 1s ease-out; font-family: "Trebuchet MS", Arial; }
+.indice { background: #f4f8fd; border-radius: 14px; padding: 8px 12px; margin: 6px 0; border-left: 6px solid #1e6fc4; }
+.indice.monte { border-left-color: #e74c3c; } .indice.baisse { border-left-color: #2ecc71; }
+
+/* scène du bonhomme */
+.scene-bonhomme { position: relative; display: flex; flex-direction: column; align-items: center; }
+.bonhomme { overflow: visible; filter: drop-shadow(0 6px 10px rgba(18,58,107,.15)); }
+.bulle { background: #fff; border: 3px solid #1e6fc4; border-radius: 20px; padding: 8px 14px; font-weight: 700; color: #123a6b;
+  position: relative; margin-bottom: 4px; max-width: 260px; text-align: center; animation: pop .6s ease-out; font-family: "Trebuchet MS", Arial; }
+.bulle:after { content: ""; position: absolute; bottom: -12px; left: 50%; margin-left: -10px; border: 10px solid transparent; border-top-color: #1e6fc4; border-bottom: 0; }
+
+/* ====== animations du bonhomme (origines en px du viewBox) ====== */
+.anim-respire { animation: respire 2.6s ease-in-out infinite; }
+@keyframes respire { 50% { transform: translateY(-4px); } }
+.anim-hoche { animation: hoche 2.2s ease-in-out infinite; }
+@keyframes hoche { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+.anim-regarde { animation: regarde 3.4s ease-in-out infinite; }
+@keyframes regarde { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+.anim-salut { animation: salut .9s ease-in-out infinite; }
+@keyframes salut { 0%,100% { transform: rotate(-18deg); } 50% { transform: rotate(18deg); } }
+.anim-leve { animation: leve 1.8s ease-in-out infinite; }
+@keyframes leve { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+.anim-pointe { animation: pointe 1s ease-in-out infinite; }
+@keyframes pointe { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-9deg); } }
+.anim-penche-d { animation: penche 2.4s ease-in-out infinite; transform-origin: 120px 262px; }
+@keyframes penche { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(3deg); } }
+.anim-tel { animation: tel 1.6s ease-in-out infinite; }
+@keyframes tel { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.anim-balance { animation: balance 2s ease-in-out infinite; }
+@keyframes balance { 0%,100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+.anim-saute-petit { animation: sautePetit 1.1s ease-in-out infinite; }
+@keyframes sautePetit { 50% { transform: translateY(-10px); } }
+.anim-ecrit { animation: ecrit .35s ease-in-out infinite; }
+@keyframes ecrit { 50% { transform: rotate(-6deg); } }
+.anim-cherche { animation: cherche 1.8s ease-in-out infinite; }
+@keyframes cherche { 0%,100% { transform: rotate(-16deg); } 50% { transform: rotate(14deg); } }
+.anim-saute { animation: saute .8s cubic-bezier(.3,0,.6,1) infinite; transform-origin: 120px 262px; }
+@keyframes saute { 0%,100% { transform: translateY(0) scaleY(.94); } 45% { transform: translateY(-38px) scaleY(1.04); } }
+.anim-agite-g { animation: agite .4s ease-in-out infinite; } .anim-agite-d { animation: agite .4s ease-in-out infinite reverse; }
+@keyframes agite { 0%,100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
+.anim-jambe-fete { animation: agite .8s ease-in-out infinite; } .anim-jambe-fete2 { animation: agite .8s ease-in-out infinite reverse; }
+.anim-fuite { animation: fuite .45s ease-in-out infinite; transform-origin: 120px 262px; }
+@keyframes fuite { 0%,100% { transform: rotate(10deg) translateY(0); } 50% { transform: rotate(10deg) translateY(-7px); } }
+.anim-court-g { animation: court .45s ease-in-out infinite; } .anim-court-d { animation: court .45s ease-in-out infinite reverse; }
+@keyframes court { 0%,100% { transform: rotate(-30deg); } 50% { transform: rotate(30deg); } }
+.anim-court-bras { animation: court .45s ease-in-out infinite reverse; } .anim-court-bras2 { animation: courtB .45s ease-in-out infinite; }
+@keyframes courtB { 0%,100% { transform: rotate(-12deg); } 50% { transform: rotate(14deg); } }
+.anim-part { animation: part 3.2s ease-in-out infinite; }
+@keyframes part { 0% { transform: translateX(-40px); opacity: 1; } 70% { transform: translateX(70px); opacity: 1; }
+  85% { transform: translateX(90px); opacity: 0; } 86% { transform: translateX(-60px); opacity: 0; } 100% { transform: translateX(-40px); opacity: 1; } }
+.anim-sueur { animation: sueur 1s ease-in infinite; }
+@keyframes sueur { 0% { transform: translate(0,0); opacity: 1; } 100% { transform: translate(-10px, 14px); opacity: 0; } }
+.anim-question { animation: question 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes question { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-10px) rotate(10deg); } }
+.anim-gratte { animation: gratte .3s ease-in-out infinite; }
+@keyframes gratte { 50% { transform: rotate(-5deg); } }
+.anim-haussement { animation: hausse 1.6s ease-in-out infinite; }
+@keyframes hausse { 0%,100% { transform: translateY(0); } 40%,60% { transform: translateY(-8px); } }
+.anim-dossier { animation: dossier 2.4s ease-in-out infinite; }
+@keyframes dossier { 50% { transform: translateY(-5px); } }
+.anim-bulle1 { animation: bulle 2.6s ease-out infinite; } .anim-bulle2 { animation: bulle 2.6s ease-out 1.3s infinite; }
+@keyframes bulle { 0% { transform: translateY(14px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-24px); opacity: 0; } }
+.confetti { animation: confetti 2s linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes confetti { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(290px) rotate(540deg); opacity: .2; } }
+.a-tourne { animation: tourne 1.4s linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes tourne { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(-1); } }
+.a-onde1, .a-onde2, .a-onde3 { animation: onde 1.5s ease-in-out infinite; }
+.a-onde2 { animation-delay: .25s; } .a-onde3 { animation-delay: .5s; }
+@keyframes onde { 0%,100% { opacity: .15; } 50% { opacity: 1; } }
+.a-barre1, .a-barre2, .a-barre3 { animation: onde 1.2s infinite; } .a-barre2 { animation-delay: .2s; } .a-barre3 { animation-delay: .4s; }
+.a-sablier { animation: sablier 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes sablier { 0%,70% { transform: rotate(0deg); } 85%,100% { transform: rotate(180deg); } }
+.a-trace { stroke-dasharray: 80; animation: trace 2.4s ease-in-out infinite; }
+@keyframes trace { 0% { stroke-dashoffset: 80; } 60%,100% { stroke-dashoffset: 0; } }
+.a-rebond { animation: rebond 1s ease-in-out infinite; }
+@keyframes rebond { 50% { transform: translateY(-9px); } }
+.a-vibre { animation: vibre .25s linear infinite; }
+@keyframes vibre { 0%,100% { transform: translateX(0); } 50% { transform: translateX(1.5px); } }
+
+/* barre latérale = profil du joueur */
+section[data-testid="stSidebar"] { background: linear-gradient(180deg, #123a6b, #1e6fc4); }
+section[data-testid="stSidebar"] * { color: #fff; }
+section[data-testid="stSidebar"] .badge { color: #123a6b; }
+section[data-testid="stSidebar"] .xp span { color: #123a6b; }
+section[data-testid="stSidebar"] [data-baseweb="radio"] div { color: #fff; }
+iframe[height="1"], iframe[height="0"] { display: block; height: 0 !important; border: 0; }
+
+/* ====== icônes Lucide (SVG local) ====== */
+.ico { vertical-align: -3px; flex-shrink: 0; }
+.titre-app { margin: 0 0 4px !important; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; text-align: center; width: 100%; }
+.titre-app .ico { vertical-align: middle; }
+h2.joueur { color: #fff !important; margin-bottom: 0 !important; display: flex; align-items: center; gap: 10px; }
+.liste-ico { list-style: none; padding-left: 0; }
+.liste-ico li { display: flex; align-items: center; gap: 10px; margin: 4px 0; }
+.liste-ico .ico { color: #1e6fc4; }
+.verdict h2 { display: flex; align-items: center; gap: 10px; }
+.etape .ico { vertical-align: middle; }
+.badge { display: inline-flex; align-items: center; gap: 6px; }
+.badge .ico { color: #1e6fc4; }
+.indice .ico { margin-right: 4px; }
+.indice.monte .ico { color: #e74c3c; } .indice.baisse .ico { color: #2ecc71; }
+.point-risque { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin: 0 6px -1px 2px; border: 2px solid #fff; }
+.point-risque.vert { background: #2ecc71; } .point-risque.jaune { background: #f1c40f; }
+.point-risque.orange { background: #f39c12; } .point-risque.rouge { background: #c0392b; }
+section[data-testid="stSidebar"] .badge .ico, section[data-testid="stSidebar"] .badge .ico * { color: #1e6fc4 !important; }
+section[data-testid="stSidebar"] .badge.off .ico, section[data-testid="stSidebar"] .badge.off .ico * { color: #6d84a3 !important; }
+
+/* Lisibilité forcée (couleurs) désactivée : le thème est dans theme.py */
+/* ====== Plus de barre latérale : badges en rangée compacte en haut ====== */
+section[data-testid="stSidebar"], [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"],
+[data-testid="collapsedControl"], [data-testid="stSidebarCollapseButton"], [data-testid="stExpandSidebarButton"] { display: none !important; }
+.badges.compact { gap: 6px; flex-wrap: wrap; }
+.badges.compact .badge { padding: 6px; border-radius: 50%; width: 34px; height: 34px; justify-content: center; box-sizing: border-box; cursor: help; }
+.badges.compact .badge.off { background: #d9e2ee !important; border-color: #b7c5d8 !important; }
+.badges.compact .badge:not(.off) .ico, .badges.compact .badge:not(.off) .ico * { color: #1e6fc4 !important; }
+
+/* en-tête centré */
+[data-testid="stTabs"] [role="tablist"] { justify-content: center !important; }
+.titre-app { font-size: 2.6rem !important; }
+
+/* bonhomme plus grand */
+.cadre-clip { margin: 0 auto; }
+.scene-video, .scene-bonhomme { width: 100%; align-items: center; }
