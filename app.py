@@ -611,7 +611,7 @@ if ss.get("presentation_ok"):
     c_titre.markdown("<h1 class='titre-app'>" + icone('search', 40, '#f97316') + " Churn Quest</h1>", unsafe_allow_html=True)
     with c_son:
         with st.container(key="bandeau_outils"):
-            t_theme, t_son = st.columns(2)
+            t_theme = st.container()
             # Clés widget distinctes : Streamlit efface la clé d'un toggle s'il n'est pas affiché (page d'accueil).
             if "sombre_ui" not in ss:
                 ss.sombre_ui = bool(ss.get("sombre", False))
@@ -620,9 +620,8 @@ if ss.get("presentation_ok"):
             ico_theme = ":material/light_mode:" if ss.get("sombre_ui") else ":material/dark_mode:"
             aide_theme = "Revenir au mode clair." if ss.get("sombre_ui") else "Passer en mode sombre."
             t_theme.toggle(ico_theme, key="sombre_ui", help=aide_theme)
-            t_son.toggle(":material/volume_up:", key="son_ui", help="Sons de clic (éteints par défaut). Petit son généré dans le navigateur.")
             ss.sombre = bool(ss.sombre_ui)
-            ss.son = bool(ss.son_ui)
+            ss.son = False
 if not ss.get("presentation_ok"):
     choix = render_presentation()
     if choix == "commencer":
