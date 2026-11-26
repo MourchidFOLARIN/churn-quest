@@ -12,4 +12,3 @@ _screens_sombre/
 *.bak_*
 .streamlit/secrets.toml
 _screens_ui/
-.*.swp
