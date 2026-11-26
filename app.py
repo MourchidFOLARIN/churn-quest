@@ -25,6 +25,13 @@ st.set_page_config(page_title="Churn Quest", page_icon=":material/search:", layo
 st.markdown("<style>" + (ICI / "assets" / "style.css").read_text(encoding="utf-8") + "</style>", unsafe_allow_html=True)
 inject_theme()
 st.session_state.setdefault("sombre", False)
+st.session_state.setdefault("son", False)
+# Les toggles (sombre_ui / son_ui) disparaissent sur l'accueil : on recopie leur valeur
+# tant qu'elle est encore là, sinon on garde la préférence persistante.
+if "sombre_ui" in st.session_state:
+    st.session_state["sombre"] = bool(st.session_state["sombre_ui"])
+if "son_ui" in st.session_state:
+    st.session_state["son"] = bool(st.session_state["son_ui"])
 if st.session_state["sombre"]:
     inject_dark_theme()
 
@@ -610,10 +617,17 @@ if ss.get("presentation_ok"):
     with c_son:
         with st.container(key="bandeau_outils"):
             t_theme, t_son = st.columns(2)
-            ico_theme = ":material/light_mode:" if ss.get("sombre") else ":material/dark_mode:"
-            aide_theme = "Revenir au mode clair." if ss.get("sombre") else "Passer en mode sombre."
-            t_theme.toggle(ico_theme, key="sombre", help=aide_theme)
-            t_son.toggle(":material/volume_up:", key="son", help="Sons de clic (éteints par défaut). Petit son généré dans le navigateur.")
+            # Clés widget distinctes : Streamlit efface la clé d'un toggle s'il n'est pas affiché (page d'accueil).
+            if "sombre_ui" not in ss:
+                ss.sombre_ui = bool(ss.get("sombre", False))
+            if "son_ui" not in ss:
+                ss.son_ui = bool(ss.get("son", False))
+            ico_theme = ":material/light_mode:" if ss.get("sombre_ui") else ":material/dark_mode:"
+            aide_theme = "Revenir au mode clair." if ss.get("sombre_ui") else "Passer en mode sombre."
+            t_theme.toggle(ico_theme, key="sombre_ui", help=aide_theme)
+            t_son.toggle(":material/volume_up:", key="son_ui", help="Sons de clic (éteints par défaut). Petit son généré dans le navigateur.")
+            ss.sombre = bool(ss.sombre_ui)
+            ss.son = bool(ss.son_ui)
 if not ss.get("presentation_ok"):
     choix = render_presentation()
     if choix == "commencer":

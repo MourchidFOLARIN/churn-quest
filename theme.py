@@ -863,15 +863,15 @@ body:has(.cq-landing) .cadre-clip {
 }
 
 /* recadrage du clip valise (trop de blanc, déborde) */
-.cadre-clip.crop-valise { max-width: 340px; margin-left: auto; margin-right: auto; }
+.cadre-clip.crop-valise { max-width: 300px; margin: 10px auto 0; }
 .cadre-clip.crop-valise .clip-bonhomme {
   object-fit: cover;
-  object-position: 50% 18%;
-  height: 260px;
-  max-height: 260px;
+  object-position: 50% 45%;
+  height: 300px;
+  max-height: 300px;
   width: 100%;
-  transform: scale(1.18);
-  transform-origin: 50% 22%;
+  transform: scale(1.08);
+  transform-origin: 50% 40%;
 }
 
 /* enquête : mascotte + phrases, sans barre de progression */
