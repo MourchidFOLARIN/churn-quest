@@ -552,11 +552,6 @@ def onglet_lot():
             html(scene_video("resultat_reste_boucle.mp4", "fete", 240, bulle=f"{len(res) - n_part} restent !", boucler=True))
         with g2:
             html(scene_video("resultat_part_480.mp4", "fuite", 240, bulle=f"{n_part} font leurs valises", boucler=False, clip_classe="crop-valise"))
-        if y is not None and y.notna().any():
-            ok = y.notna()
-            acc = ((p[ok] >= SEUIL).astype(int) == y[ok].astype(int)).mean()
-            st.info(f"Colonne `resilie` présente : accuracy = **{acc:.3f}** sur {int(ok.sum())} clients (seuil {SEUIL:.2f}). "
-                    "Si ces clients ont servi à l'entraînement, ce score est trop optimiste.")
         table = res.sort_values("proba_resiliation", ascending=False)
         def _style_part(row):
             if row["prediction"] == "part":
